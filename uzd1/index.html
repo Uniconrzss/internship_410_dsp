@@ -1,0 +1,32 @@
+<html>
+	<body>
+		<button onclick="sendRequest();">Send Request</button>
+
+		<h1>Request Headers (JSON): </h1>
+		<p id="RQH">
+
+		</p>
+		
+		<h1>Response Headers (JSON): </h1>
+		<p id="RH">
+
+		</p>
+
+		<script>
+			const xhttp = new XMLHttpRequest();
+
+			// When response received run func.
+			xhttp.onload = function() {
+  				document.getElementById("RH").innerHTML = xhttp.getAllResponseHeaders();
+				
+				// let reqHeaders = JSON.parse(xhttp.responseText);
+				document.getElementById("RQH").innerHTML = xhttp.responseText;
+			}
+
+			function sendRequest() {
+				xhttp.open("GET", "get_header.php");
+				xhttp.send();
+			}
+		</script>
+	</body>
+</html>
